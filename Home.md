@@ -17,11 +17,13 @@ DeviceID = usb:1209:CAFE:0002
 EOF
 ```
 
+
 ```
+wpa_cli -i wlan0 remove_network all
+wpa_cli save
 systemctl enable connman 
 systemctl start connman
 connmanctl  enable wifi
-connmanctl services
 connmanctl services
 *A  cloudfront           wifi_00904c112233_636c6f756466726f6e74_managed_psk
     hippiehacker.net     wifi_00904c112233_6869707069656861636b65722e6e6574_managed_psk
@@ -45,8 +47,10 @@ pip install PyBlueZ
 ```
 pip install dbus-python
 fails due to lacking setup.py
-do configure/make/makeinstall dance
-/tmp/pip-build-root/dbus-python# make install
+cd /tmp/pip-build-root/dbus-python
+chmod +x configure
+./configure
+make install
 ```
 
 We need to run bluetoothd with --noplugin=input so we can grab the interrupt.
@@ -59,6 +63,7 @@ systemctl disable bluetooth
 systemctl enable bluetooth
 systemctl daemon-reload
 systemctl restart bluetooth
+systemctl status bluetooth
 ● bluetooth.service - Bluetooth service
    Loaded: loaded (/etc/systemd/system/bluetooth.service; enabled)
    Active: active (running) since Thu 2015-04-23 17:15:27 PDT; 11s ago
