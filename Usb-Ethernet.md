@@ -22,3 +22,12 @@ echo 1 > $1
 ```
 
 TODO: look at available power on the hub and decide in real time how much over the limit you want to go.
+
+### prefer ethernet
+
+```
+# cat /etc/connman/main.conf 
+[General]
+PreferredTechnologies=ethernet,wifi
+
+```
