@@ -1,7 +1,12 @@
 * ipmitool
+
+#+BEGIN_EXAMPLE
 modprobe ipmi_devintf
 modprobe ipmi_si
+
 ** lan print
+
+#+BEGIN_EXAMPLE
 Set in Progress         : Set Complete
 Auth Type Support       : NONE MD2 MD5 PASSWORD 
 Auth Type Enable        : Callback : MD2 MD5 PASSWORD 
@@ -33,6 +38,7 @@ Cipher Suite Priv Max   : aaaaXXaaaXXaaXX
 
 ** lan set
 
+#+BEGIN_EXAMPLE
 usage: lan set <channel> <command> <parameter>
 
 LAN set command/parameter options:
@@ -68,9 +74,11 @@ LAN set command/parameter options:
     o = OPERATOR
     a = ADMIN
     O = OEM
-
+#+BEGIN_EXAMPLE
 
 ** chassis status
+
+#+BEGIN_EXAMPLE
 System Power         : on
 Power Overload       : false
 Power Interlock      : inactive
@@ -429,5 +437,4 @@ ID   IANA    Auth Alg        Integrity Alg   Confidentiality Alg
 ** sudo ipmitool dcmi get_mc_id_string 
 
  Get Management Controller Identifier String: MYBLADE
-
 
