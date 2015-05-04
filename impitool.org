@@ -3,6 +3,7 @@
 #+BEGIN_EXAMPLE
 modprobe ipmi_devintf
 modprobe ipmi_si
+#+END_EXAMPLE
 
 ** lan print
 
@@ -35,6 +36,7 @@ Cipher Suite Priv Max   : aaaaXXaaaXXaaXX
                         :     o=OPERATOR
                         :     a=ADMIN
                         :     O=OEM
+#+END_EXAMPLE
 
 ** lan set
 
@@ -74,7 +76,7 @@ LAN set command/parameter options:
     o = OPERATOR
     a = ADMIN
     O = OEM
-#+BEGIN_EXAMPLE
+#+END_EXAMPLE
 
 ** chassis status
 
@@ -90,14 +92,22 @@ Chassis Intrusion    : inactive
 Front-Panel Lockout  : inactive
 Drive Fault          : false
 Cooling/Fan Fault    : false
+#+END_EXAMPLE
 
 ** chassis power status, on, off, cycle, reset, diag, soft
+#+BEGIN_EXAMPLE
 ipmitool> chassis power status
 Chassis Power is on
+#+END_EXAMPLE
+
 ** chassis identify
+#+BEGIN_EXAMPLE
 Chassis identify interval: default (15 seconds)
 ipmitool> 
+#+END_EXAMPLE
+
 ** chassis policy
+#+BEGIN_EXAMPLE
 chassis policy <state>
    list        : return supported policies
    always-on   : turn on when power is restored
@@ -105,11 +115,18 @@ chassis policy <state>
    always-off  : stay off after power is restored
 ipmitool> chassis policy list
 Supported chassis power policy:  previous
+#+END_EXAMPLE
+
 ** chassis restart_cause
+#+BEGIN_EXAMPLE
 System restart cause: unknown
+#+END_EXAMPLE
 ** chassis poh
+#+BEGIN_EXAMPLE
 POH Counter  : 0 days, 0 hours
+#+END_EXAMPLE
 ** chassis bootdev
+#+BEGIN_EXAMPLE
 bootdev <device> [clear-cmos=yes|no]
 bootdev <device> [options=help,...]
   none  : Do not change boot device order
@@ -140,8 +157,10 @@ Legal options settings are:
 	cons_redirect=default:	Console redirection occurs per BIOS configuration setting
 	cons_redirect=skip:	Suppress (skip) console redirection if enabled
 	cons_redirect=enable:	Suppress (skip) console redirection if enabled
+#+END_EXAMPLE
 
 ** chassis bootparam 
+#+BEGIN_EXAMPLE
 bootparam get <param #>
 bootparam set bootflag <device> [options=...]
  Legal devices are:
@@ -160,8 +179,9 @@ bootparam set bootflag <device> [options=...]
   reset   : Clear valid bit on push button reset/soft reset
   power   : Clear valid bit on power up via power push button or wake event
  Any Option may be prepended with no- to invert sense of operation
+#+END_EXAMPLE
 ** event
-
+#+BEGIN_EXAMPLE
 usage: event <num>
    Send generic test events
    1 : Temperature - Upper Critical - Going High
@@ -177,7 +197,9 @@ usage: event <sensorid> <state> [event_dir]
    state     : Sensor state, use 'list' to see possible states for sensor
    event_dir : assert, deassert [default=assert]
 
+#+END_EXAMPLE
 ** mc
+#+BEGIN_EXAMPLE
 Not enough parameters given.
 MC Commands:
   reset <warm|cold>
@@ -202,10 +224,14 @@ MC Commands:
     delloem_os_version  Running version of operating system
     delloem_url         URL of BMC webserver
 
+#+END_EXAMPLE
 *** mc guid
+#+BEGIN_EXAMPLE
 System GUID  : 31303037-534d-2500-907e-a70d00000000
 Timestamp    : 02/25/1996 01:47:35
+#+END_EXAMPLE
 *** mc info
+#+BEGIN_EXAMPLE
 Device ID                 : 32
 Device Revision           : 1
 Firmware Revision         : 3.19
@@ -224,8 +250,10 @@ Additional Device Support :
     IPMB Event Receiver
     IPMB Event Generator
     Chassis Device
+#+END_EXAMPLE
 
 *** mc  getenables
+#+BEGIN_EXAMPLE
 Receive Message Queue Interrupt          : enabled
 Event Message Buffer Full Interrupt      : disabled
 Event Message Buffer                     : enabled
@@ -234,8 +262,10 @@ OEM 0                                    : disabled
 OEM 1                                    : disabled
 OEM 2                                    : disabled
 
+#+END_EXAMPLE
 
 **	sdr           Print Sensor Data Repository entries and readings
+#+BEGIN_EXAMPLE
 CPU Temp         | 36 degrees C      | ok
 System Temp      | 27 degrees C      | ok
 Peripheral Temp  | 37 degrees C      | ok
@@ -250,8 +280,10 @@ VBAT             | 3.22 Volts        | ok
 VSB              | 3.31 Volts        | ok
 AVCC             | 3.31 Volts        | ok
 PS Status        | 0x01              | ok
+#+END_EXAMPLE
 
 ** sensor
+#+BEGIN_EXAMPLE
 CPU Temp         | 37.000     | degrees C  | ok    | 0.000     | 0.000     | 0.000     | 86.000    | 89.000    | 91.000    
 System Temp      | 27.000     | degrees C  | ok    | -9.000    | -7.000    | -5.000    | 80.000    | 85.000    | 90.000    
 Peripheral Temp  | 37.000     | degrees C  | ok    | -9.000    | -7.000    | -5.000    | 80.000    | 85.000    | 90.000    
@@ -266,15 +298,19 @@ VBAT             | 3.216      | Volts      | ok    | 2.816     | 2.880     | 2.9
 VSB              | 3.312      | Volts      | ok    | 2.816     | 2.880     | 2.944     | 3.584     | 3.648     | 3.712     
 AVCC             | 3.312      | Volts      | ok    | 2.816     | 2.880     | 2.944     | 3.584     | 3.648     | 3.712     
 PS Status        | 0x1        | discrete   | 0x0100| na        | na        | na        | na        | na        | na        
+#+END_EXAMPLE
 
 **	fru           Print built-in FRU and scan SDR for FRU locators
+#+BEGIN_EXAMPLE
 FRU Device Description : Builtin FRU Device (ID 0)
  Board Mfg Date        : Sun Dec 31 16:00:00 1995
  Board Mfg             : Supermicro
  Board Serial          :           
  Product Serial        :           
+#+END_EXAMPLE
 
 ** sel Print System Event Log (SEL)
+#+BEGIN_EXAMPLE
 SEL Information
 Version          : 1.5 (v1.5, v2 compliant)
 Entries          : 512
@@ -289,17 +325,25 @@ Alloc Unit Size  : 20
 # Free Units     : 0
 Largest Free Blk : 0
 Max Record Size  : 20
-**	pef           Configure Platform Event Filtering (PEF)
- 0x51 | 16 | 16 | 37303031-4d53-0025-907e-a70d00000000 | Alert,Power-off,Reset,Power-cycle,OEM-defined
-**	sol           Configure and connect IPMIv2.0 Serial-over-LAN
+#+END_EXAMPLE
 
+**	pef           Configure Platform Event Filtering (PEF)
+#+BEGIN_EXAMPLE
+ 0x51 | 16 | 16 | 37303031-4d53-0025-907e-a70d00000000 | Alert,Power-off,Reset,Power-cycle,OEM-defined
+#+END_EXAMPLE
+
+**	sol           Configure and connect IPMIv2.0 Serial-over-LAN
+#+BEGIN_EXAMPLE
 SOL Commands: info [<channel number>]
               set <parameter> <value> [channel]
               payload <enable|disable|status> [channel] [userid]
               activate [<usesolkeepalive|nokeepalive>] [instance=<number>]
               deactivate [instance=<number>]
               looptest [<loop times> [<loop interval(in ms)> [<instance>]]]
+#+END_EXAMPLE
+
 *** sol info
+#+BEGIN_EXAMPLE
 Set in progress                 : set-complete
 Enabled                         : true
 Force Encryption                : false
@@ -313,8 +357,10 @@ Volatile Bit Rate (kbps)        : 115.2
 Non-Volatile Bit Rate (kbps)    : 115.2
 Payload Channel                 : 1 (0x01)
 Payload Port                    : 623
+#+END_EXAMPLE
 
 ** user Configure Management Controller users
+#+BEGIN_EXAMPLE
 User Commands:
 		   summary      [<channel number>]
 		   list         [<channel number>]
@@ -332,8 +378,11 @@ Fixed Name Count    : 2
 ipmitool> user list
 ID  Name	     Callin  Link Auth	IPMI Msg   Channel Priv Limit
 2   ADMIN            true    false      false      Unknown (0x00)
+#+END_EXAMPLE
+
 ** channel       Configure Management Controller channels
-hannel
+#+BEGIN_EXAMPLE
+channel
 Channel Commands: authcap   <channel number> <max privilege>
                   getaccess <channel number> [user id]
                   setaccess <channel number> <user id> [callin=on|off] [ipmi=on|off] [link=on|off] [privilege=level]
@@ -373,11 +422,17 @@ ID   IANA    Auth Alg        Integrity Alg   Confidentiality Alg
 12   N/A     hmac_md5        md5_128         aes_cbc_128    
 13   N/A     hmac_md5        md5_128         xrc4_128       
 14   N/A     hmac_md5        md5_128         xrc4_40        
+#+END_EXAMPLE
 
 
 
 ** session info all
+#+BEGIN_EXAMPLE
+??
+#+END_EXAMPLE
+
 ** dcmi discover
+#+BEGIN_EXAMPLE
     Supported DCMI capabilities:
 
          Mandatory platform capabilties
@@ -421,9 +476,10 @@ ID   IANA    Auth Alg        Integrity Alg   Confidentiality Alg
          Primary LAN channel number: 1 is available
          Secondary LAN channel is not available for OOB
          No serial channel is available
+#+END_EXAMPLE
 
 ** dcmi power reading
-
+#+BEGIN_EXAMPLE
     Instantaneous power reading:                    66 Watts
     Minimum during sampling period:                 35 Watts
     Maximum during sampling period:                134 Watts
@@ -431,10 +487,12 @@ ID   IANA    Auth Alg        Integrity Alg   Confidentiality Alg
     IPMI timestamp:                           Sun Oct  5 20:53:31 2014
     Sampling period:                          519348000 Milliseconds
     Power reading state is:                   activated
+#+END_EXAMPLE
 
 
 ** sudo ipmitool dcmi set_mc_id_string MYBLADE
 ** sudo ipmitool dcmi get_mc_id_string 
-
+#+BEGIN_EXAMPLE
  Get Management Controller Identifier String: MYBLADE
 
+#+END_EXAMPLE
