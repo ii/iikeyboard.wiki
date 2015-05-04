@@ -1,5 +1,10 @@
 Welcome to the iikeyboard wiki!
 
+
+Serial login:
+```
+sudo screen /dev/ttyUSB0 115200
+```
 ```
 cat <<EOF > /etc/opkg/base-feeds.conf 
 src/gz all http://repo.opkg.net/edison/repo/all
