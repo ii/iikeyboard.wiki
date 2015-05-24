@@ -1,10 +1,22 @@
 Welcome to the iikeyboard wiki!
 
 
+Download and flash the device with the lastest image (we tested ww18-15)
+```
+unzip ../edison-image-ww18-15.zip
+./flashall.sh
+# plug in the edison
+```
 Serial login:
 ```
 sudo screen /dev/ttyUSB0 115200
 ```
+
+```
+./configure_edison --setup
+# connect to wifi so we can update and download software
+```
+
 ```
 cat <<EOF > /etc/opkg/base-feeds.conf 
 src/gz all http://repo.opkg.net/edison/repo/all
@@ -29,18 +41,29 @@ wpa_cli save
 systemctl enable connman 
 systemctl start connman
 connmanctl  enable wifi
-connmanctl services
-*A  cloudfront           wifi_00904c112233_636c6f756466726f6e74_managed_psk
-    hippiehacker.net     wifi_00904c112233_6869707069656861636b65722e6e6574_managed_psk
-cat <<EOF > /var/lib/connman/cloudfront.config
-[service_wifi_784b87a9e70d_636c6f756466726f6e74_managed_psk]
-Type = wifi
-Security = wpa2
-Name = cloudfront
-Passphrase = PASSWORD
-EOF
+connmanctl scan wifi
 ```
 
+Now find your network via the scan:
+
+```
+root@edison:~# connmanctl services
+*AO CTRLH                wifi_784b87a1cee2_4354524c48_managed_psk
+    PDXDIY               wifi_784b87a1cee2_504458444959_managed_psk
+    PDXDIY-5G            wifi_784b87a1cee2_5044584449592d3547_managed_psk
+```
+
+Use the ```wifi_XXX_YYY_managed_psk``` string for your network and drop it into ```/var/lib/connman/foo.config```
+
+```
+cat <<EOF > /var/lib/connman/ctrlh.config
+[service_wifi_784b87a1cee2_4354524c48_managed_psk]
+Type = wifi                                                 
+Security = wpa2
+Name = CTRLH     
+Passphrase = 3216549870
+EOF
+```
 ```
 connmanctl enable bluetooth
 curl https://bootstrap.pypa.io/ez_setup.py | python
@@ -54,6 +77,7 @@ pip install dbus-python
 fails due to lacking setup.py
 cd /tmp/pip-build-root/dbus-python
 chmod +x configure
+chmod +x install*
 ./configure
 make install
 ```
@@ -91,18 +115,21 @@ bg
 ```
 
 ```
-root@eddiebetter:~# cat /etc/systemd/system/btk.service  | grep -v \#
+cat <<EOF > /etc/systemd/system/btk.service
 [Unit]
 Description=keyboard service
 Requires=bluetooth
-
 [Service]
 ExecStart=/home/root/btk.sh
-
 [Install]
 WantedBy=multi-user.target
-root@eddiebetter:~# cat btk.sh 
+EOF
+
+cat <<EOF > /home/root/btk.sh 
 #!/bin/sh
 cd /home/root/btk
 python agent.py
+EOF
+
+chmod +x /home/root/btk.sh
 ```
