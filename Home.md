@@ -89,3 +89,20 @@ git checkout kb_pin_entry
 python agent.py
 bg
 ```
+
+```
+root@eddiebetter:~# cat /etc/systemd/system/btk.service  | grep -v \#
+[Unit]
+Description=keyboard service
+Requires=bluetooth
+
+[Service]
+ExecStart=/home/root/btk.sh
+
+[Install]
+WantedBy=multi-user.target
+root@eddiebetter:~# cat btk.sh 
+#!/bin/sh
+cd /home/root/btk
+python agent.py
+```
