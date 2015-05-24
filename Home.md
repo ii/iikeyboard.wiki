@@ -68,7 +68,7 @@ systemctl disable bluetooth
 systemctl enable bluetooth
 systemctl daemon-reload
 systemctl restart bluetooth
-systemctl status bluetooth
+systemctl status Bluetooth
 ● bluetooth.service - Bluetooth service
    Loaded: loaded (/etc/systemd/system/bluetooth.service; enabled)
    Active: active (running) since Thu 2015-04-23 17:15:27 PDT; 11s ago
@@ -77,4 +77,15 @@ systemctl status bluetooth
    Status: "Running"
    CGroup: /system.slice/bluetooth.service
            └─10793 /usr/lib/bluez5/bluetooth/bluetoothd --noplugin=input
+```
+
+```
+opkg install git
+git clone https://github.com/hh/btk.git
+cd btk
+ls
+git branch -a
+git checkout kb_pin_entry
+python agent.py
+bg
 ```
