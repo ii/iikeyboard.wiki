@@ -15,7 +15,7 @@ ExecStart=/usr/bin/rfcomm -r watch rfcomm0 1 /sbin/agetty --autologin root --log
 WantedBy=multi-user.target
 ```
 
-You can optionally advertise the service via SDP:
+You can optionally advertise the service via SDP via ```/etc/systemd/system/btsdp.service:
 
 ```
 [Unit]
