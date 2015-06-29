@@ -46,3 +46,29 @@ rfcomm1 {
         comment "Serial Port";
         }
 ```
+
+Once rfcomm is has bound that port, you can just run ```sudo screen /dev/rfcomm1 115200``` and it will drop you to a bash prompt...
+
+```
+Poky (Yocto Project Reference Distro) 1.6.1 eddiebetter rfcomm0
+
+[press ENTER to login]
+                      eddiebetter login: root (automatic login)
+
+-bash: cannot set terminal process group (184): Inappropriate ioctl for device
+-bash: no job control in this shell
+root@eddiebetter:~# id
+uid=0(root) gid=0(root) groups=0(root),29(audio)
+```
+
+Bash is complaining about ioctl, and job control an emacs  won't run... probably something similar.
+
+Emacs is looking for a ```/dev/tty```
+
+```
+root@eddiebetter:~# emacs -nw
+emacs: Could not open file: /dev/tty
+```
+
+
+
