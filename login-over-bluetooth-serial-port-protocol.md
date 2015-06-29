@@ -47,6 +47,9 @@ rfcomm1 {
         }
 ```
 
+
+# login!
+
 Once rfcomm is has bound that port, you can just run ```sudo screen /dev/rfcomm1 115200``` and it will drop you to a bash prompt...
 
 ```
