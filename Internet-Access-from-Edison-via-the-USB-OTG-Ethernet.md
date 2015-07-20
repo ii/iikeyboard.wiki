@@ -3,6 +3,7 @@ On the Edison:
 ```
 ifconfig usb0 up
 route add default dev usb0 gw 192.168.2.2
+echo 'nameserver 8.8.8.8' > /etc/resolve.conf
 ```
 
 On your PC:
