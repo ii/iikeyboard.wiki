@@ -70,16 +70,7 @@ curl https://bootstrap.pypa.io/ez_setup.py | python
 pip install ipython #for debugging
 pip install evdev
 pip install PyBlueZ
-```
-
-```
 pip install dbus-python
-fails due to lacking setup.py
-cd /tmp/pip-build-root/dbus-python
-chmod +x configure
-chmod +x install*
-./configure
-make install
 ```
 
 We need to run bluetoothd with --noplugin=input so we can grab the interrupt.
