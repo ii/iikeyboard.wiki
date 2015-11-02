@@ -1,9 +1,10 @@
 Welcome to the iikeyboard wiki!
 
 
-Download and flash the device with the lastest image (we tested ww18-15)
+Download and flash the device with the [latest image](https://downloadcenter.intel.com/download/24910/Intel-Edison-Software-Release-2-1
+) (we tested 2.1)
 ```
-unzip ../edison-image-ww18-15.zip
+unzip ../edison-iotdk-image-280915.zip
 ./flashall.sh
 # plug in the edison
 ```
@@ -13,7 +14,7 @@ sudo screen /dev/ttyUSB0 115200
 ```
 
 ```
-./configure_edison --setup
+configure_edison --setup
 # connect to wifi so we can update and download software
 ```
 
