@@ -72,6 +72,12 @@ pip install ipython #for debugging
 pip install evdev
 pip install PyBlueZ
 pip install dbus-python
+# http://cgit.freedesktop.org/dbus/dbus-python/tree/README#n36
+# I'm having serious problems keeping this running:
+dbus-python might not be the best D-Bus binding for you to use. dbus-python
+does not follow the principle of "In the face of ambiguity, refuse the
+temptation to guess", and can't be changed to not do so without seriously
+breaking compatibility.
 ```
 
 We need to run bluetoothd with --noplugin=input so we can grab the interrupt.
