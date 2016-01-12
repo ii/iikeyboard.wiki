@@ -1,0 +1,1 @@
+https://web.archive.org/web/20111209040123/http://sourceforge.net/apps/mediawiki/usbip/index.php?title=How-to-debug-usbip
